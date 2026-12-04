@@ -1,0 +1,159 @@
+# Pages CMS（https://pagescms.org）の設定ファイル
+# 管理画面で「お知らせ・ライブ・動画・作品・絵」を編集できるようにします。
+
+media:
+  - name: art
+    label: 絵
+    input: images/art
+    output: /images/art
+  - name: covers
+    label: ジャケット
+    input: images/covers
+    output: /images/covers
+
+content:
+  - name: art
+    label: 絵（Art）
+    type: file
+    path: data/art.json
+    fields:
+      - name: items
+        label: 作品一覧
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: 画像
+            type: image
+            required: true
+            options:
+              media: art
+          - name: title
+            label: 題名
+            type: string
+          - name: year
+            label: 年
+            type: string
+          - name: note
+            label: ひとこと・画材など
+            type: string
+
+  - name: news
+    label: お知らせ（News）
+    type: file
+    path: data/news.json
+    fields:
+      - name: items
+        label: お知らせ一覧（上が新しい）
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: 日付
+            type: string
+            description: "例: 2026.12.24"
+            required: true
+          - name: tag
+            label: 種類
+            type: string
+            description: "例: Release / Live / Media / News"
+          - name: title
+            label: タイトル
+            type: string
+            required: true
+          - name: body
+            label: 本文
+            type: text
+
+  - name: lives
+    label: ライブ予定（Live）
+    type: file
+    path: data/lives.json
+    fields:
+      - name: items
+        label: ライブ一覧（日付が近い順）
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: 日付
+            type: string
+            description: "例: 2027.01.10"
+            required: true
+          - name: title
+            label: イベント名
+            type: string
+          - name: place
+            label: 場所（市区町村）
+            type: string
+          - name: venue
+            label: 会場名
+            type: string
+          - name: open
+            label: OPEN 時刻
+            type: string
+            description: "例: 18:00"
+          - name: start
+            label: START 時刻
+            type: string
+            description: "例: 18:30"
+          - name: link
+            label: 詳細リンク
+            type: string
+
+  - name: videos
+    label: 動画（Video）
+    type: file
+    path: data/videos.json
+    fields:
+      - name: items
+        label: 動画一覧
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: タイトル
+            type: string
+            required: true
+          - name: youtubeId
+            label: YouTubeの動画ID
+            type: string
+            description: "URLの v= のあとの11文字。例: https://www.youtube.com/watch?v=XXXXXXXXXXX の XXXXXXXXXXX"
+            required: true
+
+  - name: releases
+    label: 作品（Discography）
+    type: file
+    path: data/releases.json
+    fields:
+      - name: items
+        label: 作品一覧（上が新しい）
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: タイトル
+            type: string
+            required: true
+          - name: en
+            label: 英語表記
+            type: string
+          - name: type
+            label: 種類
+            type: select
+            options:
+              values:
+                - { value: single, label: シングル }
+                - { value: album, label: アルバム }
+          - name: date
+            label: リリース日
+            type: string
+            description: "例: 2026.09.18（月日が不明なら年だけでもOK）"
+          - name: link
+            label: 配信リンク
+            type: string
+          - name: cover
+            label: ジャケット画像
+            type: image
+            options:
+              media: covers
